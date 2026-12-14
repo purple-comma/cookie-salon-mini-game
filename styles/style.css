@@ -1,0 +1,10 @@
+#game-screen {
+    display: none;
+}
+
+#game-end-container {
+    display: none;
+}
+#start-screen {
+    display: block;
+}
