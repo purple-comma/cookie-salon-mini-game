@@ -14,11 +14,13 @@ window.onload = function () {
 
     function handleKeyDown(event){
         if (event.key === 'ArrowLeft') {
-            game.cookie.directionX = -2
+            game.cookie.directionX = -5
+            game.cookie.move()
             console.log("moved left")
         }
         else if (event.key === 'ArrowRight') {
-            game.cookie.directionX = +2
+            game.cookie.directionX = +5
+            game.cookie.move()
             console.log("moved right")
         }
         

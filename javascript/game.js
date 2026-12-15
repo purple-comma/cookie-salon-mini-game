@@ -7,6 +7,7 @@ class Game {
         this.cookie = new Cookie(this.gameScreen, 200, 450, 150, 150, './images/cookie/cookie_optimized.png')
         this.height = 600
         this.width = 800
+        this.obstacles = []
         this.score = 0
         this.lives = 3 
         this.gameisOver = false
@@ -22,8 +23,9 @@ class Game {
     this.gameScreen.style.display ='block';
     console.log(this.gameScreen)
     console.log(this.cookie)
-
-// setting Interval, and calling gameLoop to run until gameEndScreen is true and we clearInterval. this.update() should update the visuals of the game every second?
+    
+    
+//  setting Interval, and calling gameLoop to run until gameEndScreen is true and we clearInterval. this.update() should update the visuals of the game every second?
     this.gameIntervalId = setInterval(() => {
             this.gameLoop()
             
@@ -35,8 +37,20 @@ class Game {
         if (this.gameisOver) {
             clearInterval(this.gameIntervalId);
         }
+      
     }
+    
     update() {
-        this.cookie.move();
+        //this.cookie.move();
+        console.log("test")
+        if (Math.random() > 0.98 && this.obstacles.length < 5) {
+        this.obstacles.push(new Obstacle(this.gameScreen));
+        console.log("obstacle activated??")
+        }
+        
+        for (i = 0; i < this.obstacles.length ; i++){
+           const obstacle =+ this.obstacles[i];
+           obstacle.move()
+        }
     }
 }
