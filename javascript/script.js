@@ -12,14 +12,16 @@ window.onload = function () {
         game.start()
     }
 
-    // function handleKeyDown(event){
-    //     if (event.key === 'ArrowLeft') {
-    //         game.cookie.directionX = -1
-    //     }
-    //     else if (event.key === 'ArrowRight') {
-    //         game.cookie.directionX = 1
-    //     }
+    function handleKeyDown(event){
+        if (event.key === 'ArrowLeft') {
+            game.cookie.directionX = -2
+            console.log("moved left")
+        }
+        else if (event.key === 'ArrowRight') {
+            game.cookie.directionX = +2
+            console.log("moved right")
+        }
         
-    // }
+    }
     window.addEventListener('keydown', (e) => handleKeyDown(e))
 }

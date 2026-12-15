@@ -4,13 +4,13 @@ class Game {
         this.startScreen = document.getElementById('start-screen')
         this.gameScreen = document.getElementById('game-screen')
         this.gameEndScreen = document.getElementById('game-end-container')
-        this.cookie = new Cookie(this.gameScreen, 200, 450, 100, 150, './images/cookie/cookie_optimized.png')
+        this.cookie = new Cookie(this.gameScreen, 200, 450, 150, 150, './images/cookie/cookie_optimized.png')
         this.height = 600
-        this.width = 500
+        this.width = 800
         this.score = 0
         this.lives = 3 
         this.gameisOver = false
-        this.gameIntervalId
+        this.gameIntervalId = 0;
         this.gameLoopFrequency = Math.round(1000/ 60)
 
     }
@@ -22,5 +22,21 @@ class Game {
     this.gameScreen.style.display ='block';
     console.log(this.gameScreen)
     console.log(this.cookie)
+
+// setting Interval, and calling gameLoop to run until gameEndScreen is true and we clearInterval. this.update() should update the visuals of the game every second?
+    this.gameIntervalId = setInterval(() => {
+            this.gameLoop()
+            
+        }, this.gameLoopFrequency)
+    }
+
+    gameLoop() {
+        this.update()
+        if (this.gameisOver) {
+            clearInterval(this.gameIntervalId);
+        }
+    }
+    update() {
+        this.cookie.move();
     }
 }

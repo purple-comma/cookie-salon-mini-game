@@ -16,4 +16,22 @@ class Cookie {
         this.element.style.left = `${this.left}px`
         this.gameScreen.appendChild(this.element)
     }
+    move (){
+        //updates position based on new key pressed elements in the handle key down -> script.js 
+        this.left += this.directionX;
+        this.top += this.directionY;
+        this.updatePosition()
+
+        if (this.left <= 10) {
+           this.left = 10;
+       }
+       if (this.left > this.gameScreen.offsetWidth - this.width - 10) {
+        this.left = this.gameScreen.offsetWidth - this.width -10;
+       }
+
+    }
+    updatePosition() {
+        this.element.style.left = `${this.left}px`
+       // this.element.style.top = `${this.top}px`
+    }
 }

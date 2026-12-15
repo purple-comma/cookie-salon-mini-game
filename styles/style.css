@@ -1,10 +1,30 @@
-#game-screen {
-    display: none;
-}
-
-#game-end-container {
-    display: none;
-}
 #start-screen {
     display: block;
+    position:relative;
+     width: 800px;
+    height: 500px;
+    margin:auto;
+    border-radius: 25px;
+    background-color: bisque;
+    padding: 20px;
+    text-align: center;
+
+}
+
+#game-screen {
+    display: none;
+    position:relative;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 25px;
+    background-color: bisque;
+    padding: 20px;
+    text-align: center;
+}
+
+#game-container {
+    position:center;
+}
+#game-end-container {
+    display: none;
 }
