@@ -45,12 +45,16 @@ class Game {
         console.log("test")
         if (Math.random() > 0.98 && this.obstacles.length < 5) {
         this.obstacles.push(new Obstacle(this.gameScreen));
-        console.log("obstacle activated??")
+        
         }
         
         for (let i = 0; i < this.obstacles.length ; i++){
            const obstacle = this.obstacles[i];
            obstacle.move()
+
+           if(this.cookie.didCollide(obstacle)) {
+            console.log("Collision detected!!")
+           }
         }
     }
 }

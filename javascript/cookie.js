@@ -15,6 +15,7 @@ class Cookie {
         this.element.style.top = `${this.top}px`
         this.element.style.left = `${this.left}px`
         this.gameScreen.appendChild(this.element)
+        this.radius = this.element.width / 2 //since it is a circle, it will be equal number on both width and height
     }
     move (){
         //updates position based on new key pressed elements in the handle key down -> script.js 
@@ -33,5 +34,37 @@ class Cookie {
     updatePosition() {
         this.element.style.left = `${this.left}px`
        // this.element.style.top = `${this.top}px`
+    }
+
+    didCollide(obstacle) {
+        const playerRect = this.element.getBoundingClientRect()
+        const obsRect = obstacle.element.getBoundingClientRect()
+        this.radius = playerRect.width / 2;
+        const playerCenterX = playerRect.left + this.radius;
+        const playerCenterY = playerRect.top + this.radius;
+        let closeObsX = playerCenterX;
+        let closeObsY = playerCenterY;
+
+        if (obsRect.left > playerCenterX) {
+            closeObsX = obsRect.left;
+        }
+        else if (obsRect.right < playerCenterX){
+            closeObsX = obsRect.right;
+        }
+        if (obsRect.top > playerCenterY) {
+            closeObsY = obsRect.top;
+        }
+        else if (obsRect.bottom < playerCenterY) {
+            closeObsY = obsRect.bottom;
+        }
+
+        const distanceX = playerCenterX - closeObsX;
+        const distanceY = playerCenterY - closeObsY;
+        if (distanceX ** 2 + distanceY ** 2 <= this.radius ** 2) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 }

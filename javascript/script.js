@@ -16,12 +16,12 @@ window.onload = function () {
         if (event.key === 'ArrowLeft') {
             game.cookie.directionX = -5
             game.cookie.move()
-            console.log("moved left")
+            
         }
         else if (event.key === 'ArrowRight') {
             game.cookie.directionX = +5
             game.cookie.move()
-            console.log("moved right")
+            
         }
         
     }
