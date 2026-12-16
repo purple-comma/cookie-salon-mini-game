@@ -39,7 +39,7 @@ class Game {
         }
       
     }
-    
+
     update() {
         //this.cookie.move();
         console.log("test")
@@ -48,8 +48,8 @@ class Game {
         console.log("obstacle activated??")
         }
         
-        for (i = 0; i < this.obstacles.length ; i++){
-           const obstacle =+ this.obstacles[i];
+        for (let i = 0; i < this.obstacles.length ; i++){
+           const obstacle = this.obstacles[i];
            obstacle.move()
         }
     }
