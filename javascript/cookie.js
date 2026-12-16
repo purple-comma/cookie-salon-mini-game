@@ -60,7 +60,7 @@ class Cookie {
 
         const distanceX = playerCenterX - closeObsX;
         const distanceY = playerCenterY - closeObsY;
-        if (distanceX ** 2 + distanceY ** 2 <= this.radius ** 2) {
+        if (distanceX ** 2 + distanceY ** 2 <= this.radius ** 2 - 2000) {
             return true;
         }
         else {

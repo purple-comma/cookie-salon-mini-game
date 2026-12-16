@@ -42,7 +42,8 @@ class Game {
 
     update() {
         //this.cookie.move();
-        console.log("test")
+        
+        
         if (Math.random() > 0.98 && this.obstacles.length < 5) {
         this.obstacles.push(new Obstacle(this.gameScreen));
         
@@ -52,9 +53,9 @@ class Game {
            const obstacle = this.obstacles[i];
            obstacle.move()
 
-           if(this.cookie.didCollide(obstacle)) {
-            console.log("Collision detected!!")
-           }
+         if (this.cookie.didCollide(obstacle)) {
+            obstacle.element.remove();
+}
         }
     }
 }
