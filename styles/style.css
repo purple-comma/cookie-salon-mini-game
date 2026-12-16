@@ -25,6 +25,27 @@
 #game-container {
     position:center;
 }
+#win-game {
+    display: none;
+    position:relative;
+     width: 800px;
+    height: 500px;
+    margin:auto;
+    border-radius: 25px;
+    background-color: bisque;
+    padding: 20px;
+    text-align: center;
+
+}
 #game-end-container {
     display: none;
+    position:relative;
+     width: 800px;
+    height: 500px;
+    margin:auto;
+    border-radius: 25px;
+    background-color: bisque;
+    padding: 20px;
+    text-align: center;
+
 }

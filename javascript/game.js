@@ -4,6 +4,7 @@ class Game {
         this.startScreen = document.getElementById('start-screen')
         this.gameScreen = document.getElementById('game-screen')
         this.gameEndScreen = document.getElementById('game-end-container')
+        this.gameWinScreen = document.getElementById('win-game')
         this.cookie = new Cookie(this.gameScreen, 200, 450, 150, 150, './images/cookie/cookie_optimized.png')
         this.height = 600
         this.width = 800
@@ -55,7 +56,23 @@ class Game {
 
          if (this.cookie.didCollide(obstacle)) {
             obstacle.element.remove();
-}
+            this.lives --;
+            console.log(`${this.lives} remaining!`)
+            } 
+         else if (this.lives === 0){
+            this.endGame()
+         }
         }
+    }
+
+    endGame() {
+
+            this.obstacles.forEach (obstacle => obstacle.element.remove());
+            this.gameisOver = true;
+            this.gameScreen.style.display = 'none';
+            this.gameEndScreen.style.display = 'block'
+            if (this.lives === 0) {
+                
+            }
     }
 }

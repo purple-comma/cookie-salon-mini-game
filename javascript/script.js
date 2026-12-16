@@ -26,4 +26,12 @@ window.onload = function () {
         
     }
     window.addEventListener('keydown', (e) => handleKeyDown(e))
+    
+    restartButton.addEventListener("click", function(){
+        restartGame();
+    })
+
+    function restartGame() {
+        location.reload();
+    }
 }
