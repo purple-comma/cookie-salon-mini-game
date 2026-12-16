@@ -22,6 +22,7 @@ class Game {
     this.gameScreen.style.width = `${this.width}px`;
     this.startScreen.style.display = 'none';
     this.gameScreen.style.display ='block';
+    this.updateLives()
     console.log(this.gameScreen)
     console.log(this.cookie)
     
@@ -57,12 +58,23 @@ class Game {
          if (this.cookie.didCollide(obstacle)) {
             obstacle.element.remove();
             this.lives --;
+            this.updateLives();
             console.log(`${this.lives} remaining!`)
             } 
          else if (this.lives === 0){
             this.endGame()
          }
         }
+    }
+    updateLives () {
+        const heartImage = document.getElementById('life-remaining')
+        heartImage.replaceChildren()
+       for(let i=0; i < this.lives; i++ ){
+           const heartImg = document.createElement('img')
+           heartImg.src = "./images/assets/heart-icon.png"
+           heartImage.appendChild(heartImg)
+        }
+
     }
 
     endGame() {
