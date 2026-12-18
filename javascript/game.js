@@ -5,9 +5,9 @@ class Game {
         this.gameScreen = document.getElementById('game-screen')
         this.gameEndScreen = document.getElementById('game-end-container')
         this.gameWinScreen = document.getElementById('win-game')
-        this.cookie = new Cookie(this.gameScreen, 200, 450, 150, 150, './images/cookie/cookie_optimized.png')
-        this.height = 600
-        this.width = 800
+        this.cookie = new Cookie(this.gameScreen, 200, 500, 150, 150, './images/cookie/cookie_optimized.png')
+        this.height = 700
+        this.width = 1000
         this.obstacles = []
         this.score = 0
         this.lives = 3 
@@ -36,6 +36,7 @@ class Game {
     this.gameScreen.style.display ='flex';
     this.updateLives()
     this.showRecipe()
+    this.loadRiveDecor()
     // console.log(this.gameScreen)
     // console.log(this.cookie)
     // console.log(this.recipe)
@@ -70,7 +71,7 @@ class Game {
 
     update() {
         //this.cookie.move();
-        
+        this.updateRivePosition();
         
         if (Math.random() > 0.98 && this.obstacles.length < 20) {
         this.obstacles.push(new Obstacle(this.gameScreen));
@@ -105,12 +106,24 @@ class Game {
         
             this.recipe[0] = Object.fromEntries(Object.entries(this.recipe[0]).filter(([key, value]) => value !== obstacle.element.alt))
             console.log("after objects.ffrom", this.recipe[0]);
+            if (obstacle.element.alt === "candy") {
+                this.cookieRive.viewModelInstance.boolean('isCandyCatched').value = true;
+                }
+            if (obstacle.element.alt === "candycane") {
+                this.cookieRive.viewModelInstance.boolean('isCandycaneCatched').value = true;
+                }
+            if (obstacle.element.alt === "candyhearts"){
+                this.cookieRive.viewModelInstance.boolean('isCandyheartsCatched').value = true;
+            }
             this.showRecipe();
+            
 
           }
       } 
          else if (this.lives === 0 || Object.values(this.recipe[0]).length === 0){
-            this.endGame()
+           
+            setTimeout(() => {this.endGame();}, 1500);
+
          }
         
         }
@@ -140,4 +153,42 @@ class Game {
                 this.gameWinScreen.style.display = 'block'
             }
     }
+
+    //testing rive file
+    loadRiveDecor () {
+        this.riveCanvas = document.createElement('canvas')
+
+        this.riveCanvas.width = 150;
+        this.riveCanvas.height = 150;
+        this.riveCanvas.style.width = '150px';
+        this.riveCanvas.style.height = '150px';
+     //   this.riveCanvas.style.border = '2px solid red';
+
+        this.riveCanvas.style.position ='absolute';
+        this.riveCanvas.style.pointerEvents = 'none';
+        this.riveCanvas.style.zIndex = '10';
+
+        this.gameScreen.appendChild(this.riveCanvas);
+        this.updateRivePosition()
+
+        this.cookieRive = new rive.Rive({
+          src: './images/cookie/decortest2.riv',
+          canvas: this.riveCanvas,
+          artboard: 'Artboard 1',
+          autoplay: true,
+          stateMachine: 'CookieMachine',
+          autoBind: true,
+
+    onLoad: () => {
+        this.cookieRive.resizeDrawingSurfaceToCanvas();
+
+       // this.candyCaught = this.cookieRive.viewModelInstance.boolean('isCandyCatched');
+        //console.log("Rive is ready!");
+    }
+});
+    }
+    updateRivePosition() {
+    this.riveCanvas.style.left = `${this.cookie.left}px`;
+    this.riveCanvas.style.top = `${this.cookie.top}px`;
+}
 }

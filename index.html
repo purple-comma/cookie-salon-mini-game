@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
      <link rel="stylesheet" href="./styles/style.css" />
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>Cookie Salon</title>
 </head>
 
 <body>
     <main>
         <div id="start-screen">
+            <div id="empty-space"></div>
             <h1> Welcome to Cookie Salon!</h1>
-             
+             <h4>It's a busy season and we need your help! Orders keep coming in with different decoration requests, we need you to decorate the cookies exactly as the client requested.
+<br /><br />
+
+Watch out for the obstacles, as your cookie can get in trouble and you might lose your customers! </h4>
             <button id="start-button">Start Game</button>
 
         </div>
@@ -45,6 +52,8 @@
         </div>
         <div id="win-game">
             <h1>Conratulations, you won!</h1>
+            <img src="images/cookie/final-look.png" alt="final-cookie" width="300" height="300">
+             <h4>You are on fire! The customers were complimenting your works, you did great!</h4>
             <button id="restart-game-button">Restart</button>            
         </div>
     
@@ -55,6 +64,7 @@
     <script type="text/javascript" src="javascript/script.js"></script>
     <script type="text/javascript" src="javascript/cookie.js"></script>
     <script type="text/javascript" src="javascript/obstacle.js"></script>
+    <script src="https://unpkg.com/@rive-app/webgl2@latest"></script>
 </body>
 
 

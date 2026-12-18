@@ -1,14 +1,58 @@
+.caprasimo-regular {
+  font-family: "Caprasimo", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+body, button {
+    font-family: "Caprasimo", serif;
+    color:#D90B51;
+    font-weight: 400;
+    font-style: normal;
+
+}
+#empty-space {
+    padding: 100px;
+}
+h1 {
+
+    font-size: 40px;
+}
+h4 {
+   
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    padding-left: 100px;
+    padding-right: 100px;
+}
+
+
 #start-screen {
     display: block;
     position:relative;
-     width: 800px;
-    height: 500px;
+    width: 1000px;
+    height: 700px;
     margin:auto;
     border-radius: 25px;
-    background-color: bisque;
     padding: 20px;
     text-align: center;
+    
+    background-image: url('../images/assets/cookie-salon-start.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
+}
+#start-button, #restart-game-button{
+    background-color: #FFEDA3;
+    border-radius: 50px;
+    border: none;
+    padding: 18px 65px;
+    box-shadow: 6px 6px 0px #F93883;
+    outline: 2px dashed #D90B51;
+    outline-offset: -10px;
+}
+#start-button:active, #restart-game-button:active{
+    transform: translateY(5px);
+    box-shadow: 2px 3px 0px #F93883;
 }
 
 #game-screen {
@@ -18,7 +62,11 @@
     overflow: hidden;
     margin: auto;
     border-radius: 25px;
-    background-color: bisque;
+  
+    background-image: url('../images/assets/bakery-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     padding: 20px;
     text-align: center;
 }
@@ -29,8 +77,8 @@
 #win-game {
     display: none;
     position:relative;
-     width: 800px;
-    height: 500px;
+    width: 1000px;
+    height: 700px;
     margin:auto;
     border-radius: 25px;
     background-color: bisque;
@@ -41,8 +89,8 @@
 #game-end-container {
     display: none;
     position:relative;
-     width: 800px;
-    height: 500px;
+   width: 1000px;
+    height: 700px;
     margin:auto;
     border-radius: 25px;
     background-color: bisque;
